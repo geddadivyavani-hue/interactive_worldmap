@@ -1,0 +1,332 @@
+:root {
+  --bg: #eef3f7;
+  --panel: #ffffff;
+  --ink: #17202a;
+  --muted: #637286;
+  --line: #d6e0ea;
+  --water: #dcecf5;
+  --unknown: #d8dee7;
+  --level-1: #d9f0e3;
+  --level-2: #9bd8ba;
+  --level-3: #4fb388;
+  --level-4: #1f7f69;
+  --level-5: #0f3d3e;
+  --accent: #0f766e;
+  --blue: #2563eb;
+  --shadow: 0 18px 55px rgba(35, 48, 67, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(15, 118, 110, 0.14), transparent 26rem),
+    radial-gradient(circle at 86% 8%, rgba(37, 99, 235, 0.12), transparent 24rem),
+    var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 1380px);
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.header,
+.dashboard,
+.map-toolbar,
+.legend-labels {
+  display: flex;
+}
+
+.header {
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.legend-card,
+.map-card,
+.stat-card,
+.note-card {
+  border: 1px solid rgba(214, 224, 234, 0.92);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.legend-card {
+  width: min(100%, 250px);
+  padding: 14px;
+}
+
+.legend-card span,
+.stat-card span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 8px 0 6px;
+}
+
+.legend i {
+  display: block;
+}
+
+.level-1 {
+  background: var(--level-1);
+}
+
+.level-2 {
+  background: var(--level-2);
+}
+
+.level-3 {
+  background: var(--level-3);
+}
+
+.level-4 {
+  background: var(--level-4);
+}
+
+.level-5 {
+  background: var(--level-5);
+}
+
+.legend-labels {
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.dashboard {
+  align-items: stretch;
+  gap: 16px;
+}
+
+.map-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 18px;
+}
+
+.map-toolbar {
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.map-toolbar p,
+.note-card p,
+.stat-card small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.zoom-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.zoom-actions button {
+  min-width: 42px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.zoom-actions button:last-child {
+  padding: 0 14px;
+  background: var(--blue);
+}
+
+.map-frame {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--water);
+}
+
+#worldMap {
+  width: 100%;
+  height: 620px;
+  display: block;
+  cursor: grab;
+}
+
+#worldMap:active {
+  cursor: grabbing;
+}
+
+.country {
+  stroke: #ffffff;
+  stroke-width: 0.55;
+  outline: none;
+  transition: fill 0.15s ease, opacity 0.15s ease;
+}
+
+.country:hover,
+.country:focus {
+  opacity: 0.84;
+  stroke: #17202a;
+  stroke-width: 1.1;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  min-width: 210px;
+  max-width: 260px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: rgba(23, 32, 42, 0.94);
+  box-shadow: 0 14px 34px rgba(23, 32, 42, 0.24);
+  pointer-events: none;
+}
+
+.tooltip.visible {
+  display: block;
+}
+
+.tooltip strong,
+.tooltip span {
+  display: block;
+}
+
+.tooltip strong {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.tooltip span {
+  color: #dce8f0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.info-panel {
+  width: 300px;
+  display: grid;
+  gap: 14px;
+}
+
+.stat-card,
+.note-card {
+  padding: 18px;
+}
+
+.stat-card {
+  min-height: 128px;
+  display: grid;
+  align-content: space-between;
+}
+
+.stat-card strong {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.05;
+}
+
+.note-card {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .info-panel {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .note-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .app {
+    padding: 16px;
+  }
+
+  .header,
+  .map-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .legend-card {
+    width: 100%;
+  }
+
+  .zoom-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .map-frame {
+    min-height: 430px;
+  }
+
+  #worldMap {
+    height: 430px;
+  }
+
+  .info-panel {
+    grid-template-columns: 1fr;
+  }
+}

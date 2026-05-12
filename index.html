@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive World Population Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Population Census Visualization</p>
+        <h1>Interactive World Map</h1>
+      </div>
+      <div class="legend-card" aria-label="Population density legend">
+        <span>People / km²</span>
+        <div class="legend">
+          <i class="level-1"></i>
+          <i class="level-2"></i>
+          <i class="level-3"></i>
+          <i class="level-4"></i>
+          <i class="level-5"></i>
+        </div>
+        <div class="legend-labels">
+          <small>Low</small>
+          <small>High</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <article class="map-card">
+        <div class="map-toolbar">
+          <div>
+            <h2>World Population Density</h2>
+            <p>Hover a country to inspect population and density.</p>
+          </div>
+          <div class="zoom-actions" aria-label="Map zoom controls">
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <button id="resetZoom" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <svg id="worldMap" role="img" aria-label="Zoomable world map colored by population density"></svg>
+          <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <aside class="info-panel">
+        <article class="stat-card">
+          <span>Tracked Countries</span>
+          <strong id="trackedCount">0</strong>
+          <small>Sample census dataset</small>
+        </article>
+        <article class="stat-card">
+          <span>Largest Population</span>
+          <strong id="largestCountry">-</strong>
+          <small id="largestPopulation">-</small>
+        </article>
+        <article class="stat-card">
+          <span>Highest Density</span>
+          <strong id="denseCountry">-</strong>
+          <small id="denseValue">-</small>
+        </article>
+        <article class="note-card">
+          <h2>Color Model</h2>
+          <p>Countries are grouped into density bands using people per square kilometer. Countries outside the sample data appear in neutral gray.</p>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="script.js"></script>
+</body>
+</html>
